@@ -1,149 +1,744 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>AgendaHub — Dashboard</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c63ff' stroke-width='2.2'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' fill='%23181825' stroke='%236c63ff'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3Cline x1='7' y1='14' x2='10' y2='14' stroke-width='2.5'/%3E%3Cline x1='7' y1='18' x2='14' y2='18' stroke-width='2.5'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Leandro & Lucilena · 4 Anos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,300;1,400&family=Lora:ital,wght@0,400;1,300;1,400&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400;1,500&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory:    #fdf8f2;
+      --petal:    #f5e6d8;
+      --blush:    #edc9b4;
+      --peach:    #e8a87c;
+      --sage:     #a8b89a;
+      --sage-dk:  #7a9168;
+      --berry:    #c97b84;
+      --berry-dk: #a05560;
+      --fig:      #7d5260;
+      --text:     #4a3728;
+      --text-lt:  #7a6558;
+      --white:    #fffdf9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--text);
+      font-family: 'Lora', serif;
+      overflow-x: hidden;
+    }
+
+    .petal-wrap {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 1; overflow: hidden;
+    }
+
+    .petal {
+      position: absolute; top: -40px; opacity: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg) translateX(0);   opacity: 0; }
+      5%   { opacity: 0.5; }
+      90%  { opacity: 0.35; }
+      100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 80px 32px 60px;
+      position: relative; z-index: 2;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 10%,  rgba(237,201,180,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 85% 80%, rgba(168,184,154,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 70% at 50% 50%, rgba(253,248,242,0.9) 0%, var(--ivory) 80%);
+    }
+
+    .hero-botanical { margin-bottom: 32px; animation: fadeDown 1.4s ease both; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(11px, 2.5vw, 13px);
+      font-weight: 300; font-style: italic;
+      letter-spacing: 0.35em; color: var(--sage-dk);
+      margin-bottom: 20px;
+      animation: fadeUp 1.2s ease 0.1s both;
+    }
+
+    .hero-names { animation: fadeUp 1.2s ease 0.25s both; }
+
+    .name-line {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 13vw, 100px);
+      font-weight: 400; line-height: 0.92;
+      color: var(--fig); letter-spacing: -0.01em;
+    }
+    .name-line.italic { font-style: italic; color: var(--berry); }
+
+    .connector {
+      font-family: 'Cormorant', serif; font-style: italic;
+      font-size: clamp(22px, 5vw, 36px);
+      color: var(--peach); display: block;
+      margin: 6px 0; line-height: 1;
+    }
+
+    .ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin: 32px auto 28px;
+      animation: fadeUp 1.2s ease 0.5s both;
+    }
+    .orn-line { width: 48px; height: 1px; background: linear-gradient(to right, transparent, var(--blush)); }
+    .orn-line.r { background: linear-gradient(to left, transparent, var(--blush)); }
+    .orn-center { display: flex; gap: 7px; align-items: center; }
+    .orn-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--peach); }
+    .orn-dot.lg { width: 6px; height: 6px; background: var(--berry); }
+
+    .hero-subtitle {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(17px, 3.5vw, 22px);
+      font-style: italic; font-weight: 300;
+      color: var(--text-lt); line-height: 1.55;
+      max-width: 400px;
+      animation: fadeUp 1.2s ease 0.65s both;
+    }
+
+    .hero-badge { margin-top: 36px; animation: fadeUp 1.2s ease 0.8s both; }
+
+    .badge-inner {
+      display: inline-flex; flex-direction: column;
+      align-items: center; border: 1px solid var(--blush);
+      padding: 14px 28px 12px; gap: 2px; position: relative;
+    }
+    .badge-inner::before, .badge-inner::after {
+      content: ''; position: absolute;
+      width: 10px; height: 10px;
+      border-color: var(--peach); border-style: solid; opacity: 0.5;
+    }
+    .badge-inner::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+    .badge-inner::after  { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+    .badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; font-weight: 500;
+      color: var(--berry); line-height: 1;
+    }
+    .badge-word {
+      font-family: 'Cormorant', serif;
+      font-size: 11px; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--sage-dk);
+    }
+
+    .scroll-cue {
+      position: absolute; bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: fadeUp 1s ease 1.4s both;
+      cursor: pointer; opacity: 0.5; transition: opacity 0.3s;
+    }
+    .scroll-cue:hover { opacity: 0.9; }
+    .scroll-cue span {
+      font-family: 'Cormorant', serif;
+      font-size: 10px; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--sage-dk);
+    }
+    .scroll-stem {
+      width: 1px; height: 32px;
+      background: linear-gradient(to bottom, var(--sage-dk), transparent);
+      animation: stemGrow 2s ease-in-out infinite;
+    }
+    @keyframes stemGrow {
+      0%,100% { transform: scaleY(0.3); opacity: 0.3; transform-origin: top; }
+      50%      { transform: scaleY(1);   opacity: 1;   transform-origin: top; }
+    }
+
+    /* QUOTE */
+    .quote-ribbon {
+      position: relative; z-index: 2;
+      padding: 64px 32px;
+      background: linear-gradient(135deg, #f0e6dc 0%, #f7ede4 50%, #eee4d8 100%);
+      text-align: center; overflow: hidden;
+    }
+    .quote-ribbon::before {
+      content: '\201C'; position: absolute; top: -20px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 200px; line-height: 1;
+      color: var(--peach); opacity: 0.07;
+      font-family: Georgia, serif; pointer-events: none;
+    }
+    .quote-text {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(19px, 4.5vw, 28px);
+      font-style: italic; font-weight: 300;
+      line-height: 1.7; color: var(--fig);
+      max-width: 600px; margin: 0 auto 20px;
+    }
+    .quote-attr {
+      font-family: 'Lora', serif;
+      font-size: 11px; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--sage-dk);
+    }
+
+    /* PHOTOS */
+    .photos-section {
+      position: relative; z-index: 2;
+      padding: 80px 24px 100px;
+      max-width: 840px; margin: 0 auto;
+    }
+    .section-title { text-align: center; margin-bottom: 56px; }
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 6vw, 38px);
+      font-style: italic; font-weight: 400;
+      color: var(--fig); line-height: 1.2;
+    }
+    .section-title p {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(14px, 3vw, 17px);
+      font-style: italic; color: var(--text-lt); margin-top: 8px;
+    }
+
+    .photos-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(20px, 5vw, 48px); align-items: start;
+    }
+    .photo-card { display: flex; flex-direction: column; gap: 20px; }
+    .photo-card:nth-child(2) { margin-top: clamp(36px, 10vw, 72px); }
+
+    .photo-frame {
+      position: relative; aspect-ratio: 3/4;
+      background: var(--petal); cursor: pointer; overflow: hidden;
+    }
+    .photo-frame::before, .photo-frame::after {
+      content: ''; position: absolute;
+      width: 18px; height: 18px; z-index: 3; pointer-events: none;
+    }
+    .photo-frame::before { top: 8px; left: 8px; border-top: 1px solid var(--peach); border-left: 1px solid var(--peach); }
+    .photo-frame::after  { bottom: 8px; right: 8px; border-bottom: 1px solid var(--peach); border-right: 1px solid var(--peach); }
+
+    .inner-corner-tr, .inner-corner-bl {
+      position: absolute; width: 18px; height: 18px; z-index: 3; pointer-events: none;
+    }
+    .inner-corner-tr { top: 8px; right: 8px; border-top: 1px solid var(--peach); border-right: 1px solid var(--peach); }
+    .inner-corner-bl { bottom: 8px; left: 8px; border-bottom: 1px solid var(--peach); border-left: 1px solid var(--peach); }
+
+    .placeholder-area {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+      transition: background 0.4s;
+      background: linear-gradient(150deg, #f8ede3 0%, #f0ddd0 100%);
+    }
+    .placeholder-area:hover { background: linear-gradient(150deg, #f5e5d6 0%, #ebcfbe 100%); }
+    .ph-icon { opacity: 0.35; }
+    .ph-label {
+      font-family: 'Cormorant', serif;
+      font-size: 11px; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--berry-dk); opacity: 0.6;
+    }
+    .ph-sub { font-family: 'Lora', serif; font-size: 10px; color: var(--text-lt); opacity: 0.5; font-style: italic; }
+
+    .loaded-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: none;
+      transition: transform 0.8s cubic-bezier(0.22,1,0.36,1);
+      filter: saturate(0.88) brightness(0.97); z-index: 1;
+    }
+    .photo-frame:hover .loaded-photo { transform: scale(1.04); }
+
+    .vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(122,82,96,0.18) 100%);
+      z-index: 2; pointer-events: none;
+    }
+    .frame-botanical { position: absolute; z-index: 4; pointer-events: none; opacity: 0.5; }
+
+    input[type="file"] { display: none; }
+
+    .photo-caption { text-align: center; padding: 0 8px; }
+    .caption-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 5vw, 28px);
+      font-style: italic; font-weight: 400;
+      color: var(--berry-dk); display: block; line-height: 1.1;
+    }
+    .caption-tag {
+      font-family: 'Cormorant', serif;
+      font-size: 11px; letter-spacing: 0.38em;
+      text-transform: uppercase; color: var(--sage-dk);
+      display: block; margin-top: 6px;
+    }
+    .caption-verse {
+      font-family: 'Lora', serif;
+      font-size: clamp(12px, 2.5vw, 14px);
+      font-style: italic; color: var(--text-lt);
+      line-height: 1.6; margin-top: 10px; padding: 0 4px;
+    }
+
+    /* MESSAGE */
+    .message-section {
+      position: relative; z-index: 2;
+      padding: 80px 32px 80px;
+      background: linear-gradient(180deg, var(--ivory) 0%, #f5e8de 50%, var(--ivory) 100%);
+      text-align: center; overflow: hidden;
+    }
+    .message-botanical { margin-bottom: 36px; }
+    .msg-eyebrow {
+      font-family: 'Cormorant', serif;
+      font-size: 11px; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--sage-dk); margin-bottom: 24px;
+    }
+    .msg-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 7vw, 48px);
+      font-style: italic; font-weight: 400;
+      color: var(--fig); line-height: 1.2; margin-bottom: 32px;
+    }
+    .msg-body {
+      font-family: 'Lora', serif;
+      font-size: clamp(15px, 3vw, 18px); font-style: italic;
+      color: var(--text-lt); line-height: 1.85;
+      max-width: 520px; margin: 0 auto 40px;
+    }
+    .msg-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin: 40px auto; max-width: 280px;
+    }
+    .msg-div-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--blush)); }
+    .msg-div-line.r { background: linear-gradient(to left, transparent, var(--blush)); }
+    .msg-div-icon { font-size: 18px; opacity: 0.5; }
+    .msg-closing {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(18px, 4vw, 24px);
+      font-style: italic; font-weight: 300;
+      color: var(--berry); line-height: 1.6;
+    }
+
+    /* VOWS */
+    .vows-section {
+      position: relative; z-index: 2;
+      padding: 60px 32px 80px;
+      max-width: 680px; margin: 0 auto;
+    }
+    .vow-card {
+      background: var(--white); border: 1px solid var(--blush);
+      padding: 36px 32px; text-align: center;
+      position: relative; margin-bottom: 24px;
+    }
+    .vow-card::before {
+      content: ''; position: absolute;
+      top: -1px; left: 32px; right: 32px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--peach), transparent);
+    }
+    .vow-number {
+      font-family: 'Cormorant', serif;
+      font-size: 11px; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--sage-dk);
+      display: block; margin-bottom: 14px;
+    }
+    .vow-text {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(18px, 4vw, 24px);
+      font-style: italic; font-weight: 300;
+      color: var(--fig); line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 2;
+      padding: 56px 24px 48px;
+      background: var(--fig); text-align: center;
+    }
+    .footer-botanical { margin-bottom: 24px; opacity: 0.4; }
+    .footer-names {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 5vw, 30px);
+      font-style: italic; color: var(--petal); margin-bottom: 8px;
+    }
+    .footer-sub {
+      font-family: 'Cormorant', serif;
+      font-size: 11px; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--blush); opacity: 0.5;
+    }
+    .footer-hearts { margin-top: 20px; font-size: 14px; letter-spacing: 10px; color: var(--berry); opacity: 0.6; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(60,20,30,0.88);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000; opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease; padding: 24px;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img {
+      max-width: 100%; max-height: 90svh; object-fit: contain;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+      border: 1px solid rgba(237,201,180,0.2);
+    }
+    .lb-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none;
+      font-family: 'Cormorant', serif;
+      font-size: 28px; color: var(--petal);
+      opacity: 0.6; cursor: pointer; transition: opacity 0.2s;
+    }
+    .lb-close:hover { opacity: 1; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.95s ease, transform 0.95s ease;
+    }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.12s; }
+    .reveal-d2 { transition-delay: 0.26s; }
+    .reveal-d3 { transition-delay: 0.4s; }
+
+    @media (max-width: 480px) {
+      .photos-grid { gap: 14px; }
+      .photo-card:nth-child(2) { margin-top: 24px; }
+      .vow-card { padding: 28px 20px; }
+    }
+  </style>
 </head>
 <body>
-<div id="app">
-  <header id="header">
-    <div class="logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2">
-          <rect x="3" y="4" width="18" height="18" rx="2"/>
-          <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-      </div>
-      <span class="logo-text">AgendaHub</span>
+
+  <div class="petal-wrap" id="petalWrap"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-botanical">
+      <svg width="220" height="80" viewBox="0 0 220 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M110 78 C110 60 105 45 95 32" stroke="#a8b89a" stroke-width="1" fill="none"/>
+        <path d="M110 78 C110 60 115 45 125 32" stroke="#a8b89a" stroke-width="1" fill="none"/>
+        <path d="M110 78 C110 65 100 55 82 50" stroke="#a8b89a" stroke-width="1" fill="none"/>
+        <path d="M110 78 C110 65 120 55 138 50" stroke="#a8b89a" stroke-width="1" fill="none"/>
+        <path d="M110 78 C108 68 90 62 68 60" stroke="#a8b89a" stroke-width="0.7" fill="none"/>
+        <path d="M110 78 C112 68 130 62 152 60" stroke="#a8b89a" stroke-width="0.7" fill="none"/>
+        <ellipse cx="91" cy="46" rx="10" ry="5" fill="#b8c9a8" opacity="0.5" transform="rotate(-30 91 46)"/>
+        <ellipse cx="129" cy="46" rx="10" ry="5" fill="#b8c9a8" opacity="0.5" transform="rotate(30 129 46)"/>
+        <ellipse cx="80" cy="50" rx="8" ry="4" fill="#c9d9b8" opacity="0.4" transform="rotate(-45 80 50)"/>
+        <ellipse cx="140" cy="50" rx="8" ry="4" fill="#c9d9b8" opacity="0.4" transform="rotate(45 140 50)"/>
+        <g transform="translate(95,28)">
+          <circle cx="0" cy="-8" r="3.5" fill="#f5d8c8" opacity="0.65"/>
+          <circle cx="7" cy="-4" r="3.5" fill="#f5d8c8" opacity="0.65"/>
+          <circle cx="7" cy="4" r="3.5" fill="#f5d8c8" opacity="0.65"/>
+          <circle cx="0" cy="8" r="3.5" fill="#f5d8c8" opacity="0.65"/>
+          <circle cx="-7" cy="4" r="3.5" fill="#f5d8c8" opacity="0.65"/>
+          <circle cx="-7" cy="-4" r="3.5" fill="#f5d8c8" opacity="0.65"/>
+          <circle cx="0" cy="0" r="5" fill="#edc9b4" opacity="0.8"/>
+          <circle cx="0" cy="0" r="2.5" fill="#e8a87c"/>
+        </g>
+        <g transform="translate(125,28)">
+          <circle cx="0" cy="-8" r="3.5" fill="#f8d0da" opacity="0.65"/>
+          <circle cx="7" cy="-4" r="3.5" fill="#f8d0da" opacity="0.65"/>
+          <circle cx="7" cy="4" r="3.5" fill="#f8d0da" opacity="0.65"/>
+          <circle cx="0" cy="8" r="3.5" fill="#f8d0da" opacity="0.65"/>
+          <circle cx="-7" cy="4" r="3.5" fill="#f8d0da" opacity="0.65"/>
+          <circle cx="-7" cy="-4" r="3.5" fill="#f8d0da" opacity="0.65"/>
+          <circle cx="0" cy="0" r="5" fill="#f0b8c8" opacity="0.8"/>
+          <circle cx="0" cy="0" r="2.5" fill="#c97b84"/>
+        </g>
+        <circle cx="68" cy="60" r="4" fill="#c97b84" opacity="0.45"/>
+        <circle cx="76" cy="55" r="3" fill="#e8a87c" opacity="0.4"/>
+        <circle cx="152" cy="60" r="4" fill="#c97b84" opacity="0.45"/>
+        <circle cx="144" cy="55" r="3" fill="#e8a87c" opacity="0.4"/>
+        <ellipse cx="110" cy="12" rx="7" ry="9" fill="#f0c8b8" opacity="0.7"/>
+        <ellipse cx="104" cy="16" rx="5" ry="7" fill="#f8ddd0" opacity="0.5" transform="rotate(-20 104 16)"/>
+        <ellipse cx="116" cy="16" rx="5" ry="7" fill="#f8ddd0" opacity="0.5" transform="rotate(20 116 16)"/>
+        <ellipse cx="110" cy="8" rx="4" ry="6" fill="#edc9b4" opacity="0.6"/>
+      </svg>
     </div>
 
-    <div class="drb" id="dateRangeBar">
-      <span class="drb-label">De</span>
-      <div class="date-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <input type="date" id="dateFrom" onchange="onRangeChange()">
-      </div>
-      <span class="drb-sep">→</span>
-      <div class="date-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <input type="date" id="dateTo" onchange="onRangeChange()">
-      </div>
-      <div class="month-select-wrap" id="monthSelWrap" style="display:none">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <select class="msel" id="monthSel" onchange="onMonthSel(this.value)"></select>
-        <div class="msel-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-      </div>
-      <button class="btn-clr" id="btnClr" onclick="clearRange()" style="display:none">✕ limpar</button>
+    <p class="eyebrow">bodas de flores e frutas</p>
+
+    <div class="hero-names">
+      <div class="name-line italic">Leandro</div>
+      <span class="connector">e</span>
+      <div class="name-line">Lucilena</div>
     </div>
 
-    <div class="hsp"></div>
+    <div class="ornament">
+      <div class="orn-line"></div>
+      <div class="orn-center">
+        <div class="orn-dot"></div>
+        <div class="orn-dot lg"></div>
+        <div class="orn-dot"></div>
+      </div>
+      <div class="orn-line r"></div>
+    </div>
 
-    <button class="btn-hide-values" id="btnHideValues" onclick="toggleHideValues()" title="Ocultar valores">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-    </button>
+    <p class="hero-subtitle">
+      Quatro anos em que o amor floresceu,<br>
+      adoçou e amadureceu — como fruto no pé.
+    </p>
 
-    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Alternar tema">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-      <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>    <!-- Dropdown de importação -->
-    <div style="position:relative" id="importWrap">
-      <button class="btn-import" onclick="toggleImportMenu()" id="btnImportMain">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        Importar
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:10px;height:10px;margin-left:2px"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-      <div id="importMenu" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:6px;min-width:220px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.3)">
-        <button onclick="document.getElementById('fi').click();closeImportMenu()" style="display:flex;align-items:center;gap:9px;width:100%;background:none;border:none;cursor:pointer;color:var(--text);font-family:var(--font);font-size:12px;padding:8px 10px;border-radius:7px;text-align:left;transition:background .1s" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='none'">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <div>
-            <div style="font-weight:600">Relatório semanal</div>
-            <div style="font-size:10px;color:var(--muted);margin-top:1px">CSV ou TXT por semana</div>
-          </div>
-        </button>
-        <button onclick="document.getElementById('fi-history').click();closeImportMenu()" style="display:flex;align-items:center;gap:9px;width:100%;background:none;border:none;cursor:pointer;color:var(--text);font-family:var(--font);font-size:12px;padding:8px 10px;border-radius:7px;text-align:left;transition:background .1s" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='none'">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          <div>
-            <div style="font-weight:600">Histórico consolidado</div>
-            <div style="font-size:10px;color:var(--muted);margin-top:1px">CSV exportado por esta plataforma</div>
-          </div>
-        </button>
+    <div class="hero-badge">
+      <div class="badge-inner">
+        <span class="badge-num">4</span>
+        <span class="badge-word">anos de amor</span>
       </div>
     </div>
-    <input type="file" id="fi"         multiple accept=".csv,.txt" style="display:none">
-    <input type="file" id="fi-history"          accept=".csv"      style="display:none">
-  </header>
 
-  <div id="body">
-    <aside id="sidebar">
-      <button class="nav-item on" onclick="setTab('dashboard')" id="nav-dashboard">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>Dashboard</span>
-      </button>
-      <button class="nav-item" onclick="setTab('patients')" id="nav-patients">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-        <span>Pacientes</span>
-      </button>      <button class="nav-item" onclick="setTab('schedule')" id="nav-schedule">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span>Agenda</span>
-      </button>
-      <button class="nav-item" onclick="setTab('insights')" id="nav-insights">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>Insights</span>
-      </button>
-      <button class="nav-item" onclick="setTab('settings')" id="nav-settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
-        <span>Config.</span>
-      </button>
-      <div class="sbsp"></div>
-      <div id="sbFiles"></div>
-    </aside>
-    <main id="main"></main>
+    <div class="scroll-cue" onclick="document.querySelector('.quote-ribbon').scrollIntoView({behavior:'smooth'})">
+      <span>ver nossa história</span>
+      <div class="scroll-stem"></div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-ribbon">
+    <p class="quote-text reveal">
+      "O amor verdadeiro não é um jardim que se planta uma vez.<br>
+      É a colheita diária de escolher o outro,<br>
+      de regar com gentileza, de florescer juntos — todos os dias."
+    </p>
+    <p class="quote-attr reveal reveal-d1">— com amor, para sempre</p>
   </div>
-</div>
 
-<!-- Estado e utilitários (carregam primeiro) -->
-<script src="js/state.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/storage.js"></script>
-<script src="js/formatters.js"></script>
-<script src="js/parser.js"></script>
-<script src="js/data.js"></script>
-<script src="js/dateRange.js"></script>
-<script src="js/exporter.js"></script>
+  <!-- PHOTOS -->
+  <section class="photos-section">
+    <div class="section-title reveal">
+      <h2>Nossas memórias em flor</h2>
+      <p>cada imagem, uma pétala guardada no coração</p>
+    </div>
 
-<!-- Módulos de UI -->
-<script src="js/ui.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/fileHandler.js"></script>
-<script src="js/render.js"></script>
-<script src="js/dashboard.js"></script>
-<script src="js/patients.js"></script>
-<script src="js/schedule.js"></script>
-<script src="js/settings.js"></script>
+    <div class="photos-grid">
 
-<!-- Inicialização (sempre por último) -->
-<script src="js/init.js"></script>
+      <div class="photo-card reveal">
+        <div class="photo-frame" id="frame-0" onclick="triggerUpload(0)">
+          <div class="inner-corner-tr"></div>
+          <div class="inner-corner-bl"></div>
+          <div class="placeholder-area" id="ph-0">
+            <svg class="ph-icon" width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="#a05560" stroke-width="1.2"/>
+              <circle cx="20" cy="20" r="6" stroke="#a05560" stroke-width="1.2"/>
+              <circle cx="31" cy="13" r="2" fill="#a05560" opacity="0.5"/>
+            </svg>
+            <p class="ph-label">Inserir foto</p>
+            <p class="ph-sub">toque para adicionar</p>
+          </div>
+          <img class="loaded-photo" id="img-0" src="" alt="Foto de Leandro"/>
+          <div class="vignette"></div>
+          <svg class="frame-botanical" style="bottom:0;right:0;" width="60" height="60" viewBox="0 0 60 60" fill="none">
+            <path d="M60 60 C50 50 40 55 30 45 C20 35 25 20 15 10" stroke="#a8b89a" stroke-width="0.8" fill="none"/>
+            <circle cx="30" cy="45" r="4" fill="#edc9b4" opacity="0.5"/>
+            <circle cx="15" cy="10" r="3" fill="#c97b84" opacity="0.4"/>
+            <ellipse cx="40" cy="38" rx="6" ry="3" fill="#b8c9a8" opacity="0.4" transform="rotate(-30 40 38)"/>
+          </svg>
+        </div>
+        <div class="photo-caption">
+          <span class="caption-name">Leandro</span>
+          <span class="caption-tag">meu lar</span>
+          <p class="caption-verse">
+            Nele encontrei o lugar seguro<br>onde meu coração decidiu ficar.
+          </p>
+        </div>
+      </div>
 
-<script>
-  /* ── Dropdown de importação ── */
-  function toggleImportMenu() {
-    const m = document.getElementById('importMenu');
-    m.style.display = m.style.display === 'none' ? '' : 'none';
-  }
-  function closeImportMenu() {
-    const m = document.getElementById('importMenu');
-    if (m) m.style.display = 'none';
-  }
-  document.addEventListener('click', e => {
-    const wrap = document.getElementById('importWrap');
-    if (wrap && !wrap.contains(e.target)) closeImportMenu();
-  });
-</script>
+      <div class="photo-card reveal reveal-d1">
+        <div class="photo-frame" id="frame-1" onclick="triggerUpload(1)">
+          <div class="inner-corner-tr"></div>
+          <div class="inner-corner-bl"></div>
+          <div class="placeholder-area" id="ph-1">
+            <svg class="ph-icon" width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="#a05560" stroke-width="1.2"/>
+              <circle cx="20" cy="20" r="6" stroke="#a05560" stroke-width="1.2"/>
+              <circle cx="31" cy="13" r="2" fill="#a05560" opacity="0.5"/>
+            </svg>
+            <p class="ph-label">Inserir foto</p>
+            <p class="ph-sub">toque para adicionar</p>
+          </div>
+          <img class="loaded-photo" id="img-1" src="" alt="Foto de Lucilena"/>
+          <div class="vignette"></div>
+          <svg class="frame-botanical" style="top:0;left:0;" width="60" height="60" viewBox="0 0 60 60" fill="none">
+            <path d="M0 0 C10 10 20 5 30 15 C40 25 35 40 45 50" stroke="#a8b89a" stroke-width="0.8" fill="none"/>
+            <circle cx="30" cy="15" r="4" fill="#f0b8c8" opacity="0.5"/>
+            <circle cx="45" cy="50" r="3" fill="#e8a87c" opacity="0.4"/>
+            <ellipse cx="20" cy="22" rx="6" ry="3" fill="#b8c9a8" opacity="0.4" transform="rotate(30 20 22)"/>
+          </svg>
+        </div>
+        <div class="photo-caption">
+          <span class="caption-name">Lucilena</span>
+          <span class="caption-tag">minha flor</span>
+          <p class="caption-verse">
+            Ela é a leveza que eu não sabia<br>que precisava — e nunca mais larguei.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <input type="file" id="file-0" accept="image/*" onchange="loadPhoto(0,this)"/>
+    <input type="file" id="file-1" accept="image/*" onchange="loadPhoto(1,this)"/>
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="message-section">
+    <div class="message-botanical reveal">
+      <svg width="160" height="50" viewBox="0 0 160 50" fill="none">
+        <path d="M80 48 C80 38 78 28 70 18 M80 48 C80 38 82 28 90 18" stroke="#a8b89a" stroke-width="1" fill="none"/>
+        <path d="M80 48 C75 35 60 30 44 28 M80 48 C85 35 100 30 116 28" stroke="#a8b89a" stroke-width="0.8" fill="none"/>
+        <ellipse cx="67" cy="22" rx="8" ry="4" fill="#b8c9a8" opacity="0.45" transform="rotate(-25 67 22)"/>
+        <ellipse cx="93" cy="22" rx="8" ry="4" fill="#b8c9a8" opacity="0.45" transform="rotate(25 93 22)"/>
+        <circle cx="44" cy="28" r="5" fill="#f0b8c8" opacity="0.5"/>
+        <circle cx="116" cy="28" r="5" fill="#edc9b4" opacity="0.5"/>
+        <circle cx="38" cy="22" r="6" fill="#c97b84" opacity="0.35"/>
+        <circle cx="30" cy="18" r="4" fill="#e8a87c" opacity="0.3"/>
+        <circle cx="122" cy="22" r="6" fill="#c97b84" opacity="0.35"/>
+        <circle cx="130" cy="18" r="4" fill="#e8a87c" opacity="0.3"/>
+        <circle cx="80" cy="10" r="8" fill="#f5d8c8" opacity="0.6"/>
+        <circle cx="80" cy="10" r="4" fill="#e8a87c" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <p class="msg-eyebrow reveal">uma carta para nós</p>
+    <h2 class="msg-heading reveal">Quatro anos que valem<br>por uma vida inteira</h2>
+    <p class="msg-body reveal reveal-d1">
+      Quando duas almas se encontram e decidem caminhar juntas,
+      o tempo deixa de ser uma contagem — vira jardim.
+      Cada dia ao seu lado foi uma flor diferente:
+      às vezes suave como jasmim,
+      às vezes vibrante como girassol,
+      sempre real, sempre nosso.
+    </p>
+    <div class="msg-divider reveal reveal-d2">
+      <div class="msg-div-line"></div>
+      <span class="msg-div-icon">🌸</span>
+      <div class="msg-div-line r"></div>
+    </div>
+    <p class="msg-closing reveal reveal-d3">
+      "Obrigado por cada manhã compartilhada,<br>
+      por cada abraço que virou lar,<br>
+      por ser a fruta doce<br>
+      que a vida me deu de presente."
+    </p>
+  </section>
+
+  <!-- VOWS -->
+  <section class="vows-section">
+    <div class="vow-card reveal">
+      <span class="vow-number">✦ promessa um ✦</span>
+      <p class="vow-text">
+        "Escolho você hoje — e amanhã — e em todos os dias que vierem.
+        Não porque sou obrigado, mas porque você é o melhor lugar
+        onde meu coração já esteve."
+      </p>
+    </div>
+    <div class="vow-card reveal reveal-d1">
+      <span class="vow-number">✦ promessa dois ✦</span>
+      <p class="vow-text">
+        "Que nosso amor continue florescendo como jardim cuidado com paciência:
+        sempre algo novo a descobrir,
+        sempre algo antigo a amar ainda mais."
+      </p>
+    </div>
+    <div class="vow-card reveal reveal-d2">
+      <span class="vow-number">✦ promessa três ✦</span>
+      <p class="vow-text">
+        "Nos próximos quatro anos — e nos quarenta depois desses —
+        serei o seu porto, a sua alegria, e o seu lar.
+        Para sempre."
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-botanical">
+      <svg width="100" height="30" viewBox="0 0 100 30" fill="none">
+        <path d="M50 28 C50 20 48 14 42 8 M50 28 C50 20 52 14 58 8" stroke="#edc9b4" stroke-width="0.8" fill="none"/>
+        <circle cx="42" cy="8" r="5" fill="#f0b8c8" opacity="0.5"/>
+        <circle cx="58" cy="8" r="5" fill="#edc9b4" opacity="0.5"/>
+        <circle cx="50" cy="4" r="4" fill="#f5d8c8" opacity="0.6"/>
+      </svg>
+    </div>
+    <p class="footer-names">Leandro & Lucilena</p>
+    <p class="footer-sub">4 anos · bodas de flores e frutas</p>
+    <p class="footer-hearts">♡ ♡ ♡</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <img id="lb-img" src="" alt=""/>
+  </div>
+
+  <script>
+    /* Floating petals */
+    (function() {
+      const wrap = document.getElementById('petalWrap');
+      const colors = ['#f5d8c8','#f0b8c8','#edc9b4','#d4e8c8','#f8ead8','#fce8f0'];
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = 6 + Math.random() * 10;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const isCircle = Math.random() > 0.4;
+        p.style.cssText = `
+          left:${Math.random() * 100}%;
+          width:${size}px; height:${size * (isCircle ? 1 : 1.5)}px;
+          background:${color};
+          border-radius:${isCircle ? '50%' : '50% 0 50% 0'};
+          animation-duration:${12 + Math.random() * 18}s;
+          animation-delay:${Math.random() * 22}s;
+        `;
+        wrap.appendChild(p);
+      }
+    })();
+
+    /* Upload */
+    function triggerUpload(i) { document.getElementById('file-' + i).click(); }
+
+    function loadPhoto(i, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img   = document.getElementById('img-' + i);
+        const ph    = document.getElementById('ph-' + i);
+        const frame = document.getElementById('frame-' + i);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        ph.style.display  = 'none';
+        frame.onclick = ev => { ev.stopPropagation(); openLightbox(e.target.result); };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Lightbox */
+    function openLightbox(src) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    /* Scroll reveal */
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('vis'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
 </body>
 </html>
